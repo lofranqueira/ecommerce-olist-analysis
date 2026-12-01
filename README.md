@@ -1,12 +1,12 @@
-# Análise de Dados do E-commerce Brasileiro (Olist)
+# Brazilian E-Commerce Data Analysis (Olist)
 
-Projeto de portfólio desenvolvido com **PostgreSQL, SQL e Python**, utilizando o conjunto público de dados da Olist para investigar vendas, avaliações de clientes e desempenho logístico.
+Portfolio project developed using **PostgreSQL, SQL, and Python**, based on the public Olist dataset to investigate sales, customer reviews, and logistics performance.
 
-## Objetivo
+## Project Objective
 
-Utilizar SQL e Python para analisar dados do e-commerce brasileiro, identificar padrões de vendas, avaliar a experiência dos clientes e investigar o desempenho logístico, transformando dados em indicadores relevantes para decisões de negócio.
+Analyze Brazilian e-commerce data using SQL and Python to identify sales patterns, evaluate customer experience, and investigate logistics performance, transforming data into meaningful business insights.
 
-## Ferramentas utilizadas
+## Tools and Technologies
 
 - PostgreSQL 18
 - pgAdmin
@@ -16,13 +16,13 @@ Utilizar SQL e Python para analisar dados do e-commerce brasileiro, identificar 
 - Matplotlib
 - Google Colab
 
-## Fonte dos dados
+## Data Source
 
 [Brazilian E-Commerce Public Dataset by Olist — Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-O conjunto contém informações de pedidos, clientes, itens, produtos, vendedores, pagamentos, avaliações, geolocalização e tradução de categorias.
+The dataset contains information about orders, customers, order items, products, sellers, payments, reviews, geolocation, and category translations.
 
-## Estrutura do projeto
+## Project Structure
 
 ```text
 analise-ecommerce-olist/
@@ -34,90 +34,90 @@ analise-ecommerce-olist/
 └── projeto_olist.sql
 ```
 
-## Análises realizadas
+## Analyses Performed
 
-### Análises com SQL
+### SQL Analysis
 
-1. **Visão geral dos pedidos:** volume por status, cancelamentos e evolução mensal.
-2. **Análise financeira:** receita de produtos, frete, receita por categoria e ticket médio.
-3. **Avaliações:** nota média, distribuição das notas e percentual de avaliações negativas.
-4. **Logística:** atrasos, tempo médio de entrega e comparação por estado.
+1. **Order Overview:** order volume by status, cancellations, and monthly trends.
+2. **Financial Analysis:** product revenue, freight costs, revenue by category, and average order value.
+3. **Customer Reviews:** average rating, rating distribution, and percentage of negative reviews.
+4. **Logistics Performance:** delivery delays, average delivery time, and comparisons across Brazilian states.
 
-### Análises com Python
+### Python Analysis
 
-1. Análise exploratória dos dados do e-commerce.
-2. Análise da evolução mensal dos pedidos.
-3. Distribuição dos pedidos por situação.
-4. Análise de cancelamentos e pedidos indisponíveis.
-5. Avaliação do desempenho das entregas.
-6. Comparação de atrasos entre estados brasileiros.
-7. Investigação da relação entre atrasos e avaliações dos clientes.
+1. Exploratory data analysis of the e-commerce dataset.
+2. Monthly order trends.
+3. Order distribution by status.
+4. Analysis of canceled and unavailable orders.
+5. Delivery performance evaluation.
+6. Comparison of delivery delays across Brazilian states.
+7. Investigation of the relationship between delivery delays and customer reviews.
 
-**Arquivos do projeto:**
+**Project Files:**
 
-- Consultas SQL: `sql/01_analises_olist.sql`
-- Notebook Python: `analise_ecommerce_olist.ipynb`
+- SQL queries: `sql/01_analises_olist.sql`
+- Python notebook: `analise_ecommerce_olist.ipynb`
 
-## Principais resultados encontrados
+## Key Findings
 
-Resultados calculados durante a exploração do conjunto:
+Results obtained during dataset exploration:
 
-- 99.441 pedidos na tabela de pedidos.
-- 96.478 pedidos com status `delivered`.
-- 625 pedidos cancelados, aproximadamente **0,63%** do total.
-- Receita de produtos: **R$ 13.591.643,70**.
-- Frete total: **R$ 2.251.909,54**.
-- Receita de produtos mais frete: **R$ 15.843.553,24**.
-- Ticket médio de produtos por pedido, considerando pedidos com itens: **R$ 137,75**.
-- Ticket médio de produtos por pedido entregue: **R$ 137,04**.
-- Nota média das avaliações: **4,09 de 5**.
-- Avaliações com notas 1 ou 2: **14,69%**.
-- Entre pedidos entregues com datas de entrega e previsão disponíveis, **8,11%** chegaram após a data estimada.
-- Entre os estados com pelo menos 500 pedidos entregues, Maranhão apresentou a maior taxa de atraso (**19,67%**) e Paraná a menor (**5,00%**).
-- Entre os registros associados a entregas atrasadas, **54,03%** tiveram avaliações negativas, contra **9,23%** nos registros de entregas no prazo ou antecipadas.
+- 99,441 orders in the orders table.
+- 96,478 orders with `delivered` status.
+- 625 canceled orders, approximately **0.63%** of total orders.
+- Product revenue: **R$ 13,591,643.70**.
+- Total freight costs: **R$ 2,251,909.54**.
+- Product revenue plus freight: **R$ 15,843,553.24**.
+- Average product value per order, considering orders with items: **R$ 137.75**.
+- Average product value per delivered order: **R$ 137.04**.
+- Average review score: **4.09 out of 5**.
+- Reviews with scores of 1 or 2: **14.69%**.
+- Among delivered orders with available delivery and estimated delivery dates, **8.11%** arrived after the estimated date.
+- Among states with at least 500 delivered orders, Maranhão had the highest delay rate (**19.67%**), while Paraná had the lowest (**5.00%**).
+- Among records associated with delayed deliveries, **54.03%** received negative reviews, compared to **9.23%** for orders delivered on time or early.
 
-## Interpretações iniciais
+## Initial Insights
 
-- A maioria dos pedidos foi concluída com entrega.
-- Avaliações negativas representam uma parcela relevante das avaliações.
-- Pedidos atrasados apresentaram uma proporção muito maior de avaliações negativas do que pedidos entregues no prazo ou antecipadamente.
-- O tempo médio de entrega e a taxa de atraso não são a mesma coisa: o prazo prometido também influencia a classificação de atraso.
-- Comparações entre estados devem considerar o volume de pedidos. Por isso, algumas análises usam um corte mínimo de 500 pedidos.
+- Most orders were successfully delivered.
+- Negative reviews account for a relevant share of customer feedback.
+- Delayed orders had a considerably higher proportion of negative reviews than orders delivered on time or early.
+- Average delivery time and delivery delay rate are not the same metric: the promised delivery date also determines whether an order is classified as delayed.
+- Comparisons across states should consider order volume. Therefore, some analyses apply a minimum threshold of 500 orders.
 
-## Cuidados metodológicos
+## Methodological Considerations
 
-- Receita e ticket médio apresentados usam `price`, ou seja, valor dos produtos. O frete foi calculado separadamente.
-- Algumas métricas de avaliações contam avaliações, não necessariamente pedidos únicos.
-- A análise de atraso considera pedidos com status `delivered` e datas de entrega e previsão preenchidas.
-- A relação entre atraso e avaliação negativa indica associação, não comprova causalidade.
-- Estados com poucas observações podem apresentar percentuais instáveis.
-- Os CSVs originais não devem ser enviados ao repositório sem necessidade; consulte os termos e a licença da fonte.
+- Revenue and average order value calculations use `price`, representing product prices. Freight costs were calculated separately.
+- Some review metrics count reviews rather than unique orders.
+- Delivery delay analysis considers only orders with `delivered` status and non-null delivery and estimated delivery dates.
+- The relationship between delivery delays and negative reviews indicates an association, not necessarily causation.
+- States with small sample sizes may have unstable percentages.
+- Original CSV files should not be uploaded to the repository unless necessary; always check the dataset source's terms and license.
 
-## Como executar
+## How to Run the Project
 
-### Análises SQL
+### SQL Analysis
 
-1. Baixe os CSVs na fonte indicada.
-2. Crie um banco PostgreSQL.
-3. Importe as tabelas do conjunto Olist.
-4. Abra `sql/01_analises_olist.sql` no pgAdmin.
-5. Execute os blocos individualmente e confira os resultados.
+1. Download the CSV files from the source listed above.
+2. Create a PostgreSQL database.
+3. Import the Olist dataset tables.
+4. Open `sql/01_analises_olist.sql` in pgAdmin.
+5. Execute the query sections individually and review the results.
 
-### Análises Python
+### Python Analysis
 
-1. Abra o arquivo `analise_ecommerce_olist.ipynb` no Google Colab.
-2. Disponibilize os arquivos CSV do conjunto Olist no ambiente.
-3. Certifique-se de que Pandas e Matplotlib estejam instalados.
-4. Execute as células do notebook na ordem apresentada.
-5. Confira as tabelas, análises e gráficos gerados.
+1. Open `analise_ecommerce_olist.ipynb` in Google Colab.
+2. Upload the Olist dataset CSV files to the environment.
+3. Make sure Pandas and Matplotlib are installed.
+4. Run the notebook cells in the order presented.
+5. Review the generated tables, analyses, and charts.
 
-## Próximas melhorias
+## Future Improvements
 
-- Investigar o desempenho por vendedor e por transportadora, quando disponível.
-- Analisar atrasos por categoria de produto.
-- Desenvolver um dashboard interativo no Power BI.
-- Aprofundar novas análises sobre a experiência dos clientes.
+- Investigate seller and carrier performance, where data is available.
+- Analyze delivery delays by product category.
+- Develop an interactive Power BI dashboard.
+- Expand the analysis of customer experience.
 
-## Status
+## Project Status
 
-**Análises exploratórias com SQL e Python concluídas.** Projeto de portfólio disponível para consulta e em evolução, com possibilidades de aprofundamento e desenvolvimento de dashboard.
+**Exploratory analyses using SQL and Python completed.** This portfolio project is available for review and remains open to further development, including deeper analysis and an interactive dashboard.
