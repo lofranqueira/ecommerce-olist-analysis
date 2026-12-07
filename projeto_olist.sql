@@ -1,7 +1,7 @@
 SELECT
-    c.customer_state AS estado,
+    c.customer_state AS state,
 
-    COUNT(*) AS total_pedidos,
+    COUNT(*) AS total_orders,
 
     ROUND(
         AVG(
@@ -11,12 +11,12 @@ SELECT
             )) / 86400
         )::numeric,
         2
-    ) AS media_dias_entrega,
+    ) AS average_delivery_days,
 
     COUNT(*) FILTER (
         WHERE o.order_delivered_customer_date >
               o.order_estimated_delivery_date
-    ) AS pedidos_atrasados,
+    ) AS delayed_orders,
 
     ROUND(
         COUNT(*) FILTER (
@@ -24,7 +24,7 @@ SELECT
                   o.order_estimated_delivery_date
         ) * 100.0 / COUNT(*),
         2
-    ) AS percentual_atrasados
+    ) AS delayed_percentage
 
 FROM olist_orders o
 
@@ -39,4 +39,4 @@ GROUP BY c.customer_state
 
 HAVING COUNT(*) >= 500
 
-ORDER BY percentual_atrasados DESC;
+ORDER BY delayed_percentage DESC;
